@@ -88,7 +88,26 @@
                     buttons[index].scrollIntoView({ behavior: 'smooth', block: 'center' });
                 } catch(e) {}
 
-                buttons[index].click();
+               buttons[index].click();
+
+setTimeout(() => {
+    const iframe = document.querySelector('#miniPip iframe');
+
+    if (iframe) {
+        iframe.src = iframe.src
+            .replace('mute=1', 'mute=0')
+            .replace('&muted=1', '')
+            .replace('?muted=1', '?');
+    }
+
+    const video = document.querySelector('#miniPip video');
+
+    if (video) {
+        video.muted = false;
+        video.volume = 1;
+        video.play().catch(()=>{});
+    }
+}, 1500);
 
                 showMsg('▶ Auto Mini PiP: tarjeta ' + (index + 1) + ' de ' + buttons.length);
 
